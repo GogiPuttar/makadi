@@ -12,17 +12,42 @@ asset:
 
 # BEHAVIOR
 
+# behavior:
+#   type: flee_from_pointer_and_turn_away
+#   flee_radius: 60
+#   safe_radius: 200
+#   min_speed: 400
+#   max_speed: 1200
+#   damping: 0.9
+#   turn_gain: 12.0
+#   max_turn_speed: 50.0  # rad/s
+#   heading_offset_deg: 90 # degrees
+#   velocity_tracking_gain: 12.0
+#   pointer_filter_alpha: 0.15
+
 behavior:
   type: flee_from_pointer_and_turn_away
   flee_radius: 60
   safe_radius: 200
-  min_speed: 400
-  max_speed: 1200
-  damping: 0.9
-  turn_gain: 12.0
-  max_turn_speed: 50.0  # rad/s
-  heading_offset_deg: 90 # degrees
-  velocity_tracking_gain: 12.0
+  twist:
+    linear:
+      min_speed: 
+        low: 380
+        high: 420
+      max_speed: 
+        low: 1150
+        high: 1250
+      velocity_tracking_gain: 12.0 
+      damping: 0.9
+    angular:
+      min_turn_speed: 
+        low: 2.0  # rad/s
+        high: 4.0 # rad/s
+      max_turn_speed: 
+        low: 45.0   # rad/s
+        high: 55.0  # rad/s
+      turn_gain: 12.0
+  heading_offset_deg: 90
   pointer_filter_alpha: 0.15
 
 # behavior:
